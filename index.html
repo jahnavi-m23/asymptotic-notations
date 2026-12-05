@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asymptotic Notations | Big O, Big Ω &amp; Big Θ Interactive Guide</title>
+  <meta name="description" content="An interactive educational platform for second-year engineering students to master Big O, Big Omega, and Big Theta asymptotic notations with live graphs, code traces, and a quiz." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand" aria-label="Asymptotic Lab Home">
+        <span class="brand-badge">Θ</span>
+        <span class="brand-text">Asymptotic<strong>Lab</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#introduction" class="nav-link">Intro</a>
+        <a href="#big-o" class="nav-link">Big O</a>
+        <a href="#big-omega" class="nav-link">Big Ω</a>
+        <a href="#big-theta" class="nav-link">Big Θ</a>
+        <a href="#visualizations" class="nav-link">Graphs</a>
+        <a href="#examples" class="nav-link">Examples</a>
+        <a href="#applications" class="nav-link">Real World</a>
+        <a href="#simulator" class="nav-link">Simulator</a>
+        <a href="#comparison" class="nav-link">Compare</a>
+        <a href="#quiz" class="nav-link">Quiz</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark or light theme" title="Toggle Dark/Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOMEPAGE / HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            DSA Core Foundations &bull; Second-Year Engineering
+          </div>
+          <h1 class="hero-title">
+            Comparison of <span class="gradient-text">Big O</span>, <span class="gradient-text-omega">Big &Omega;</span> &amp; <span class="gradient-text-theta">Big &Theta;</span> Notations
+          </h1>
+          <p class="hero-subtitle">
+            Master how computer scientists measure algorithm efficiency as input size grows toward infinity. Explore formal upper, lower, and tight bounds with live mathematical curves, real code traces, an interactive growth simulator, and an instant-feedback quiz.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#introduction" class="btn btn-primary">
+              <span>Explore Concepts</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#simulator" class="btn btn-secondary">Launch Simulator</a>
+            <a href="#quiz" class="btn btn-ghost">Test Yourself</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <strong>3</strong>
+              <span>Asymptotic Bounds</span>
+            </div>
+            <div class="metric-chip">
+              <strong>7+</strong>
+              <span>Live Chart.js Graphs</span>
+            </div>
+            <div class="metric-chip">
+              <strong>4</strong>
+              <span>Algorithm Code Traces</span>
+            </div>
+            <div class="metric-chip">
+              <strong>12</strong>
+              <span>Diagnostic MCQs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-cards-column">
+          <a href="#big-o" class="notation-hero-card card-o">
+            <div class="notation-symbol">O</div>
+            <div class="notation-info">
+              <div class="notation-tag">Asymptotic Upper Bound</div>
+              <h2>Big O &mdash; O(g(n))</h2>
+              <p>Guarantees that <code>f(n)</code> grows <strong>at most</strong> as fast as <code>c &middot; g(n)</code> beyond a threshold <code>n&#8320;</code>.</p>
+              <div class="mini-formula">0 &le; f(n) &le; c &middot; g(n), &forall; n &ge; n&#8320;</div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a href="#big-omega" class="notation-hero-card card-omega">
+            <div class="notation-symbol">&Omega;</div>
+            <div class="notation-info">
+              <div class="notation-tag">Asymptotic Lower Bound</div>
+              <h2>Big Omega &mdash; &Omega;(g(n))</h2>
+              <p>Guarantees that <code>f(n)</code> grows <strong>at least</strong> as fast as <code>c &middot; g(n)</code> beyond a threshold <code>n&#8320;</code>.</p>
+              <div class="mini-formula">0 &le; c &middot; g(n) &le; f(n), &forall; n &ge; n&#8320;</div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a href="#big-theta" class="notation-hero-card card-theta">
+            <div class="notation-symbol">&Theta;</div>
+            <div class="notation-info">
+              <div class="notation-tag">Asymptotic Tight Bound</div>
+              <h2>Big Theta &mdash; &Theta;(g(n))</h2>
+              <p>Sandwiches <code>f(n)</code> between two constant multiples of <code>g(n)</code>: <strong>exact growth order</strong>.</p>
+              <div class="mini-formula">0 &le; c&#8321;&middot;g(n) &le; f(n) &le; c&#8322;&middot;g(n), &forall; n &ge; n&#8320;</div>
+            </div>
+            <span class="card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTRODUCTION -->
+    <section id="introduction" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 &bull; Foundations</span>
+          <h2 class="section-title">Introduction to Asymptotic Analysis</h2>
+          <p class="section-lead">
+            Why do we use mathematical bounds instead of measuring milliseconds with a stopwatch? Because hardware speeds, compilers, and operating systems vary&mdash;while growth rate as <code>n &rarr; &infin;</code> is universal.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card reveal">
+            <div class="card-icon icon-blue">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15c3-5 6-8 12-10"/></svg>
+            </div>
+            <h3>What is Asymptotic Analysis?</h3>
+            <p>
+              Asymptotic analysis evaluates the performance of an algorithm by studying how its resource consumption scales as the input size <code>n</code> becomes arbitrarily large. It strips away machine-dependent constants and lower-order terms so we can compare algorithms purely on algorithmic structure.
+            </p>
+            <div class="code-pill">Example: 4n&sup2; + 10n + 25 &rarr; &Theta;(n&sup2;)</div>
+          </article>
+
+          <article class="glass-card reveal">
+            <div class="card-icon icon-purple">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            </div>
+            <h3>Time Complexity</h3>
+            <p>
+              Time complexity counts the number of elementary operations (comparisons, assignments, arithmetic steps) executed as a function of input size <code>n</code>, denoted <code>T(n)</code>. An algorithm with <code>T(n) = &Theta;(n log n)</code> scales dramatically better than <code>T(n) = &Theta;(n&sup2;)</code> for millions of records.
+            </p>
+            <div class="code-pill">n = 10&#8309;: n log&#8322;n &approx; 1.66&times;10&#8310; vs n&sup2; = 10&sup1;&#8304;</div>
+          </article>
+
+          <article class="glass-card reveal">
+            <div class="card-icon icon-cyan">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            </div>
+            <h3>Space Complexity</h3>
+            <p>
+              Space complexity measures the memory required by an algorithm as a function of <code>n</code>. It comprises <strong>input space</strong> plus <strong>auxiliary space</strong> (extra temporary arrays, hash tables, or recursion call-stack frames). In-place algorithms use <code>O(1)</code> auxiliary space.
+            </p>
+            <div class="code-pill">Merge Sort: &Theta;(n) aux &bull; Binary Search (iter): &Theta;(1)</div>
+          </article>
+        </div>
+
+        <!-- Critical Clarification: Cases vs Asymptotic Bounds -->
+        <div class="callout-panel reveal">
+          <div class="callout-header">
+            <span class="badge-warning">Critical CS Distinction</span>
+            <h3>Do Not Confuse Algorithm Cases with Asymptotic Notations!</h3>
+          </div>
+          <p>
+            One of the most common misconceptions among engineering students is assuming <em>&ldquo;Big O = Worst Case, Big &Omega; = Best Case, Big &Theta; = Average Case.&rdquo;</em> <strong>This is mathematically false.</strong>
+          </p>
+          <div class="two-col-split">
+            <div class="split-box">
+              <h4>Axis 1: Input Cases (Which Input?)</h4>
+              <ul>
+                <li><strong>Best Case:</strong> Input of size <code>n</code> causing the <em>minimum</em> work (e.g., target at index 0 in Linear Search).</li>
+                <li><strong>Average Case:</strong> Expected work over a probability distribution of inputs of size <code>n</code>.</li>
+                <li><strong>Worst Case:</strong> Input of size <code>n</code> causing the <em>maximum</em> work (e.g., target absent in Linear Search).</li>
+              </ul>
+            </div>
+            <div class="split-box">
+              <h4>Axis 2: Asymptotic Bounds (How Tight?)</h4>
+              <ul>
+                <li><strong>Big O:</strong> Upper bound on <em>any</em> case&rsquo;s cost function.</li>
+                <li><strong>Big &Omega;:</strong> Lower bound on <em>any</em> case&rsquo;s cost function.</li>
+                <li><strong>Big &Theta;:</strong> Tight bound on <em>any</em> case&rsquo;s cost function.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="matrix-wrapper">
+            <table class="mini-matrix" aria-label="Algorithm cases versus asymptotic bounds matrix">
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Best-Case Tight Bound</th>
+                  <th>Worst-Case Tight Bound</th>
+                  <th>Across ALL Inputs (Universal Bound)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Linear Search</strong></td>
+                  <td><code>&Theta;(1)</code> <small>(also O(1), &Omega;(1))</small></td>
+                  <td><code>&Theta;(n)</code> <small>(also O(n), &Omega;(n))</small></td>
+                  <td><code>O(n)</code> and <code>&Omega;(1)</code> <small>(no single &Theta; for all inputs)</small></td>
+                </tr>
+                <tr>
+                  <td><strong>Insertion Sort</strong></td>
+                  <td><code>&Theta;(n)</code> <small>(already sorted)</small></td>
+                  <td><code>&Theta;(n&sup2;)</code> <small>(reverse sorted)</small></td>
+                  <td><code>O(n&sup2;)</code> and <code>&Omega;(n)</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Merge Sort</strong></td>
+                  <td><code>&Theta;(n log n)</code></td>
+                  <td><code>&Theta;(n log n)</code></td>
+                  <td><code>&Theta;(n log n)</code> <small>(both O and &Omega; are n log n)</small></td>
+                </tr>
+                <tr>
+                  <td><strong>Quicksort (deterministic pivot)</strong></td>
+                  <td><code>&Theta;(n log n)</code></td>
+                  <td><code>&Theta;(n&sup2;)</code> <small>(notice worst case is &Omega;(n&sup2;) too!)</small></td>
+                  <td><code>O(n&sup2;)</code> and <code>&Omega;(n log n)</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="callout-footnote">
+            <strong>Key takeaway:</strong> You can state that Linear Search&rsquo;s <em>worst-case</em> is <code>&Omega;(n)</code> (it takes at least linear time in the worst case) and its <em>best-case</em> is <code>O(1)</code>. Cases describe <em>which input</em> we analyze; <code>O</code>, <code>&Omega;</code>, and <code>&Theta;</code> describe <em>how tightly we bound</em> that function!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BIG O NOTATION -->
+    <section id="big-o" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker badge-o">02 &bull; Upper Bound</span>
+          <h2 class="section-title">Big O Notation &mdash; <code>O(g(n))</code></h2>
+          <p class="section-lead">
+            Big O provides an <strong>asymptotic upper bound</strong> on a function&rsquo;s growth rate. It answers: <em>&ldquo;What is the maximum rate at which this function can grow as n becomes large?&rdquo;</em>
+          </p>
+        </div>
+
+        <div class="notation-layout">
+          <div class="notation-details glass-card reveal">
+            <div class="definition-box border-o">
+              <span class="def-label">Formal Mathematical Definition</span>
+              <p class="math-statement">
+                f(n) = O(g(n)) &iff; &exist; constants c &gt; 0 and n&#8320; &ge; 0 such that:<br />
+                <strong>0 &le; f(n) &le; c &middot; g(n)</strong> &nbsp;for all&nbsp; <strong>n &ge; n&#8320;</strong>
+              </p>
+              <p class="math-note">
+                Limit Form: If <code>lim<sub>n&rarr;&infin;</sub> f(n) / g(n) = L</code> where <code>0 &le; L &lt; &infin;</code>, then <code>f(n) = O(g(n))</code>.
+              </p>
+            </div>
+
+            <div class="sub-block">
+              <h4>Worked Mathematical Proof</h4>
+              <p>
+                Show that <code>f(n) = 3n&sup2; + 5n + 2 = O(n&sup2;)</code>.
+              </p>
+              <ol class="proof-steps">
+                <li>For <code>n &ge; 1</code>, we know <code>5n &le; 5n&sup2;</code> and <code>2 &le; 2n&sup2;</code>.</li>
+                <li>Therefore: <code>3n&sup2; + 5n + 2 &le; 3n&sup2; + 5n&sup2; + 2n&sup2; = 10n&sup2;</code>.</li>
+                <li>Choose <code>c = 10</code> and <code>n&#8320; = 1</code> (or tighter: <code>c = 4</code> works for <code>n &ge; 6</code>).</li>
+                <li>Since <code>f(n) &le; c &middot; n&sup2;</code> for all <code>n &ge; n&#8320;</code>, <code>f(n) = O(n&sup2;)</code>.</li>
+              </ol>
+            </div>
+
+            <div class="sub-block">
+              <h4>Examples &amp; Engineering Applications</h4>
+              <ul class="bullet-list">
+                <li><strong>Subtlety of Loose Upper Bounds:</strong> Technically, <code>5n + 3 = O(n)</code>, and <em>also</em> <code>5n + 3 = O(n&sup2;)</code> and <code>O(2&#8319;)</code> because <code>&le;</code> allows slack! In practice we seek the smallest clean upper bound.</li>
+                <li><strong>Applications:</strong> SLA latency guarantees (&ldquo;API response never exceeds <code>O(log n)</code>&rdquo;), real-time safety limits, memory budget planning, and bounding worst-case algorithm runtime.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="notation-visual glass-card reveal">
+            <div class="chart-card-head">
+              <div>
+                <h3>Interactive Upper Bound Graph</h3>
+                <p class="chart-sub"><code>f(n) = 3n&sup2; + 5n + 2</code> bounded above by <code>c &middot; n&sup2;</code></p>
+              </div>
+              <span class="bound-pill pill-o">f(n) &le; c&middot;g(n) for n &ge; n&#8320;</span>
+            </div>
+            <div class="chart-controls">
+              <label for="bigOCSlider">
+                Constant <strong>c</strong> = <span id="bigOCVal" class="mono-val">4</span>
+              </label>
+              <input type="range" id="bigOCSlider" min="3" max="12" step="0.5" value="4" />
+              <span id="bigON0Badge" class="n0-badge">Crossing n&#8320; = 6</span>
+            </div>
+            <div class="canvas-box">
+              <canvas id="bigOChart" aria-label="Big O upper bound graph"></canvas>
+            </div>
+            <p class="chart-caption" id="bigOCaption">
+              Notice how for <code>n &lt; 6</code>, <code>3n&sup2; + 5n + 2</code> exceeds <code>4n&sup2;</code>, but for every <code>n &ge; 6</code>, <code>4n&sup2;</code> stays permanently above <code>f(n)</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BIG OMEGA NOTATION -->
+    <section id="big-omega" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker badge-omega">03 &bull; Lower Bound</span>
+          <h2 class="section-title">Big Omega Notation &mdash; <code>&Omega;(g(n))</code></h2>
+          <p class="section-lead">
+            Big Omega provides an <strong>asymptotic lower bound</strong>. It answers: <em>&ldquo;At least how fast must this function grow once n is sufficiently large?&rdquo;</em>
+          </p>
+        </div>
+
+        <div class="notation-layout reverse-desktop">
+          <div class="notation-visual glass-card reveal">
+            <div class="chart-card-head">
+              <div>
+                <h3>Interactive Lower Bound Graph</h3>
+                <p class="chart-sub"><code>f(n) = 3n&sup2; - 6n + 10</code> bounded below by <code>c &middot; n&sup2;</code></p>
+              </div>
+              <span class="bound-pill pill-omega">f(n) &ge; c&middot;g(n) for n &ge; n&#8320;</span>
+            </div>
+            <div class="chart-controls">
+              <label for="bigOmegaCSlider">
+                Constant <strong>c</strong> = <span id="bigOmegaCVal" class="mono-val">2</span>
+              </label>
+              <input type="range" id="bigOmegaCSlider" min="0.5" max="3" step="0.25" value="2" />
+              <span id="bigOmegaN0Badge" class="n0-badge">Valid from n&#8320; = 5</span>
+            </div>
+            <div class="canvas-box">
+              <canvas id="bigOmegaChart" aria-label="Big Omega lower bound graph"></canvas>
+            </div>
+            <p class="chart-caption" id="bigOmegaCaption">
+              Once <code>n &ge; n&#8320;</code>, <code>f(n)</code> remains permanently on or above the lower floor curve <code>c &middot; n&sup2;</code>.
+            </p>
+          </div>
+
+          <div class="notation-details glass-card reveal">
+            <div class="definition-box border-omega">
+              <span class="def-label">Formal Mathematical Definition</span>
+              <p class="math-statement">
+                f(n) = &Omega;(g(n)) &iff; &exist; constants c &gt; 0 and n&#8320; &ge; 0 such that:<br />
+                <strong>0 &le; c &middot; g(n) &le; f(n)</strong> &nbsp;for all&nbsp; <strong>n &ge; n&#8320;</strong>
+              </p>
+              <p class="math-note">
+                Limit Form: If <code>lim<sub>n&rarr;&infin;</sub> f(n) / g(n) = L</code> where <code>0 &lt; L &le; &infin;</code>, then <code>f(n) = &Omega;(g(n))</code>.
+              </p>
+            </div>
+
+            <div class="sub-block">
+              <h4>Worked Mathematical Proof</h4>
+              <p>
+                Show that <code>f(n) = 3n&sup2; &minus; 6n + 10 = &Omega;(n&sup2;)</code>.
+              </p>
+              <ol class="proof-steps">
+                <li>We need <code>3n&sup2; &minus; 6n + 10 &ge; c &middot; n&sup2;</code> for all <code>n &ge; n&#8320;</code>.</li>
+                <li>Choose <code>c = 2</code>. Then we check when <code>n&sup2; &minus; 6n + 10 &ge; 0</code>, which holds for all <code>n</code> (since <code>(n&minus;3)&sup2; + 1 &ge; 1 &gt; 0</code>)!</li>
+                <li>If we choose <code>c = 2.5</code>, <code>0.5n&sup2; &minus; 6n + 10 &ge; 0</code> holds for all <code>n &ge; 11</code>.</li>
+                <li>Hence <code>f(n) = &Omega;(n&sup2;)</code> is rigorously proved.</li>
+              </ol>
+            </div>
+
+            <div class="sub-block">
+              <h4>Examples &amp; Engineering Applications</h4>
+              <ul class="bullet-list">
+                <li><strong>Problem Lower Bounds (Decision Trees):</strong> Any comparison-based sorting algorithm requires <code>&Omega;(n log n)</code> comparisons in the worst case (since <code>log&#8322;(n!) = &Theta;(n log n)</code>).</li>
+                <li><strong>Applications:</strong> Proving theoretical optimality (e.g., Merge Sort matches the <code>&Omega;(n log n)</code> sorting lower bound), cryptography hardness guarantees, and minimum work proofs (e.g., reading an array of size <code>n</code> takes <code>&Omega;(n)</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BIG THETA NOTATION -->
+    <section id="big-theta" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker badge-theta">04 &bull; Tight Bound</span>
+          <h2 class="section-title">Big Theta Notation &mdash; <code>&Theta;(g(n))</code></h2>
+          <p class="section-lead">
+            Big Theta provides an <strong>asymptotically tight bound</strong>. It captures the exact growth order when a function is bounded both from above and below by the same function class <code>g(n)</code>.
+          </p>
+        </div>
+
+        <div class="notation-layout">
+          <div class="notation-details glass-card reveal">
+            <div class="definition-box border-theta">
+              <span class="def-label">Formal Mathematical Definition</span>
+              <p class="math-statement">
+                f(n) = &Theta;(g(n)) &iff; &exist; constants c&#8321;, c&#8322; &gt; 0 and n&#8320; &ge; 0 such that:<br />
+                <strong>0 &le; c&#8321; &middot; g(n) &le; f(n) &le; c&#8322; &middot; g(n)</strong> &nbsp;for all&nbsp; <strong>n &ge; n&#8320;</strong>
+              </p>
+              <p class="math-note">
+                Equivalence Theorem: <code>f(n) = &Theta;(g(n))</code> if and only if <code>f(n) = O(g(n))</code> <strong>AND</strong> <code>f(n) = &Omega;(g(n))</code>.<br />
+                Limit Form: <code>0 &lt; lim<sub>n&rarr;&infin;</sub> f(n) / g(n) &lt; &infin;</code>.
+              </p>
+            </div>
+
+            <div class="sub-block">
+              <h4>Worked Mathematical Proof</h4>
+              <p>
+                Show that <code>f(n) = &frac12;n&sup2; &minus; 3n = &Theta;(n&sup2;)</code>.
+              </p>
+              <ol class="proof-steps">
+                <li><strong>Upper bound:</strong> For <code>n &ge; 1</code>, <code>&frac12;n&sup2; &minus; 3n &le; &frac12;n&sup2;</code>, so choose <code>c&#8322; = &frac12;</code>.</li>
+                <li><strong>Lower bound:</strong> For <code>n &ge; 12</code>, <code>3n &le; &frac14;n&sup2;</code>, so <code>&frac12;n&sup2; &minus; 3n &ge; &frac14;n&sup2;</code>. Choose <code>c&#8321; = &frac14;</code>.</li>
+                <li>With <code>c&#8321; = 0.25</code>, <code>c&#8322; = 0.5</code>, and <code>n&#8320; = 12</code>, <code>c&#8321;n&sup2; &le; f(n) &le; c&#8322;n&sup2;</code> holds for all <code>n &ge; 12</code>.</li>
+              </ol>
+            </div>
+
+            <div class="sub-block">
+              <h4>Examples &amp; Engineering Applications</h4>
+              <ul class="bullet-list">
+                <li><strong>When &Theta; exists vs when it doesn&rsquo;t:</strong> Merge Sort runs in <code>&Theta;(n log n)</code> on every input. Linear Search across all inputs does <em>not</em> have a single <code>&Theta;</code> (its best case is <code>&Theta;(1)</code>, worst case is <code>&Theta;(n)</code>).</li>
+                <li><strong>Applications:</strong> Accurate capacity forecasting, comparing algorithms of identical order, proving algorithm optimality, and analyzing deterministic divide-and-conquer recurrences via the Master Theorem.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="notation-visual glass-card reveal">
+            <div class="chart-card-head">
+              <div>
+                <h3>Interactive Tight Bound Sandwich</h3>
+                <p class="chart-sub"><code>f(n) = 0.5n&sup2; &minus; 3n</code> sandwiched between <code>c&#8321;n&sup2;</code> &amp; <code>c&#8322;n&sup2;</code></p>
+              </div>
+              <span class="bound-pill pill-theta">c&#8321;g(n) &le; f(n) &le; c&#8322;g(n)</span>
+            </div>
+            <div class="chart-controls dual-controls">
+              <div class="slider-group">
+                <label for="thetaC1Slider">Lower <strong>c&#8321;</strong> = <span id="thetaC1Val" class="mono-val">0.25</span></label>
+                <input type="range" id="thetaC1Slider" min="0.1" max="0.4" step="0.05" value="0.25" />
+              </div>
+              <div class="slider-group">
+                <label for="thetaC2Slider">Upper <strong>c&#8322;</strong> = <span id="thetaC2Val" class="mono-val">0.50</span></label>
+                <input type="range" id="thetaC2Slider" min="0.5" max="1.0" step="0.05" value="0.50" />
+              </div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="bigThetaChart" aria-label="Big Theta tight bound sandwich graph"></canvas>
+            </div>
+            <p class="chart-caption" id="bigThetaCaption">
+              The shaded corridor represents the valid band <code>[c&#8321;n&sup2;, c&#8322;n&sup2;]</code>. For <code>n &ge; 12</code>, <code>f(n)</code> stays strictly inside the corridor forever.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GRAPH VISUALIZATION -->
+    <section id="visualizations" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 &bull; Growth Hierarchy</span>
+          <h2 class="section-title">Complexity Class Graph Visualizations</h2>
+          <p class="section-lead">
+            Inspect how the six foundational complexity classes behave individually and head-to-head. Toggle curves or switch to a logarithmic Y-axis to see fast-growing and slow-growing functions simultaneously.
+          </p>
+        </div>
+
+        <!-- Combined Comparison Graph -->
+        <div class="glass-card combined-graph-card reveal">
+          <div class="combined-header">
+            <div>
+              <h3>Combined Complexity Comparison</h3>
+              <p class="chart-sub">Compare growth trajectories across <code>O(1)</code>, <code>O(log n)</code>, <code>O(n)</code>, <code>O(n log n)</code>, <code>O(n&sup2;)</code>, and <code>O(2&#8319;)</code></p>
+            </div>
+            <div class="combined-toolbar">
+              <div class="segmented-control" role="group" aria-label="Y-Axis Scale">
+                <button type="button" class="seg-btn active" data-scale="linear" id="scaleLinearBtn">Linear Y-Axis</button>
+                <button type="button" class="seg-btn" data-scale="logarithmic" id="scaleLogBtn">Logarithmic Y-Axis</button>
+              </div>
+              <div class="select-wrap">
+                <label for="combinedMaxN">Max n:</label>
+                <select id="combinedMaxN">
+                  <option value="12" selected>n = 12</option>
+                  <option value="20">n = 20</option>
+                  <option value="32">n = 32 (capped 2&#8319; view)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="curve-toggle-bar" id="curveToggleBar" aria-label="Toggle complexity curves">
+            <label class="curve-chip"><input type="checkbox" value="0" checked /><span class="dot dot-const"></span>O(1)</label>
+            <label class="curve-chip"><input type="checkbox" value="1" checked /><span class="dot dot-log"></span>O(log&#8322; n)</label>
+            <label class="curve-chip"><input type="checkbox" value="2" checked /><span class="dot dot-linear"></span>O(n)</label>
+            <label class="curve-chip"><input type="checkbox" value="3" checked /><span class="dot dot-nlogn"></span>O(n log&#8322; n)</label>
+            <label class="curve-chip"><input type="checkbox" value="4" checked /><span class="dot dot-quad"></span>O(n&sup2;)</label>
+            <label class="curve-chip"><input type="checkbox" value="5" checked /><span class="dot dot-exp"></span>O(2&#8319;)</label>
+          </div>
+
+          <div class="canvas-box canvas-tall">
+            <canvas id="combinedChart" aria-label="Combined complexity comparison graph"></canvas>
+          </div>
+          <p class="chart-caption">
+            <strong>Growth Hierarchy:</strong> <code>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n&sup2;) &lt; O(2&#8319;)</code>. Notice how on a linear scale, <code>2&#8319;</code> dwarfs everything else even by <code>n = 12</code> (4,096 vs 12); switch to <strong>Logarithmic Y-Axis</strong> to clearly inspect all six curves together.
+          </p>
+        </div>
+
+        <!-- 6 Individual Graphs -->
+        <div class="individual-graphs-grid">
+          <article class="glass-card graph-mini-card reveal">
+            <div class="mini-card-head">
+              <span class="complexity-tag tag-const">O(1) &mdash; Constant</span>
+              <span class="rating-pill rating-excellent">Optimal</span>
+            </div>
+            <div class="canvas-box canvas-mini">
+              <canvas id="chartConst" aria-label="O(1) constant complexity graph"></canvas>
+            </div>
+            <p class="mini-explain">
+              <strong>Pattern:</strong> Flat horizontal line. Execution time stays identical regardless of input size <code>n</code>.
+            </p>
+            <div class="mini-example">Array index access <code>arr[i]</code>, Hash table lookup (avg).</div>
+          </article>
+
+          <article class="glass-card graph-mini-card reveal">
+            <div class="mini-card-head">
+              <span class="complexity-tag tag-log">O(log n) &mdash; Logarithmic</span>
+              <span class="rating-pill rating-excellent">Excellent</span>
+            </div>
+            <div class="canvas-box canvas-mini">
+              <canvas id="chartLog" aria-label="O(log n) logarithmic complexity graph"></canvas>
+            </div>
+            <p class="mini-explain">
+              <strong>Pattern:</strong> Flattens rapidly. Doubling <code>n</code> adds only <em>one</em> extra step! For <code>n = 1,000,000</code>, <code>log&#8322;n &approx; 20</code>.
+            </p>
+            <div class="mini-example">Binary Search, balanced BST / B-Tree search.</div>
+          </article>
+
+          <article class="glass-card graph-mini-card reveal">
+            <div class="mini-card-head">
+              <span class="complexity-tag tag-linear">O(n) &mdash; Linear</span>
+              <span class="rating-pill rating-good">Good</span>
+            </div>
+            <div class="canvas-box canvas-mini">
+              <canvas id="chartLinear" aria-label="O(n) linear complexity graph"></canvas>
+            </div>
+            <p class="mini-explain">
+              <strong>Pattern:</strong> Straight diagonal line. Doubling input size doubles work proportionally.
+            </p>
+            <div class="mini-example">Linear Search, finding max/min in unsorted array.</div>
+          </article>
+
+          <article class="glass-card graph-mini-card reveal">
+            <div class="mini-card-head">
+              <span class="complexity-tag tag-nlogn">O(n log n) &mdash; Linearithmic</span>
+              <span class="rating-pill rating-fair">Fair / Practical</span>
+            </div>
+            <div class="canvas-box canvas-mini">
+              <canvas id="chartNLogN" aria-label="O(n log n) linearithmic complexity graph"></canvas>
+            </div>
+            <p class="mini-explain">
+              <strong>Pattern:</strong> Slightly steeper than linear, vastly slower than quadratic. The gold standard for general sorting.
+            </p>
+            <div class="mini-example">Merge Sort, Heap Sort, FFT.</div>
+          </article>
+
+          <article class="glass-card graph-mini-card reveal">
+            <div class="mini-card-head">
+              <span class="complexity-tag tag-quad">O(n&sup2;) &mdash; Quadratic</span>
+              <span class="rating-pill rating-slow">Slow at Scale</span>
+            </div>
+            <div class="canvas-box canvas-mini">
+              <canvas id="chartQuad" aria-label="O(n squared) quadratic complexity graph"></canvas>
+            </div>
+            <p class="mini-explain">
+              <strong>Pattern:</strong> Parabolic curve. Doubling <code>n</code> quadruples operations (<code>10&times;</code> input &rarr; <code>100&times;</code> work).
+            </p>
+            <div class="mini-example">Bubble Sort, Insertion Sort, nested pair loops.</div>
+          </article>
+
+          <article class="glass-card graph-mini-card reveal">
+            <div class="mini-card-head">
+              <span class="complexity-tag tag-exp">O(2&#8319;) &mdash; Exponential</span>
+              <span class="rating-pill rating-danger">Intractable</span>
+            </div>
+            <div class="canvas-box canvas-mini">
+              <canvas id="chartExp" aria-label="O(2^n) exponential complexity graph"></canvas>
+            </div>
+            <p class="mini-explain">
+              <strong>Pattern:</strong> Explosive vertical cliff. Adding just <em>1</em> item to <code>n</code> doubles the total work.
+            </p>
+            <div class="mini-example">Naive recursive Fibonacci, Subset Sum brute force.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRACTICAL EXAMPLES -->
+    <section id="examples" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">06 &bull; Code &amp; Analysis</span>
+          <h2 class="section-title">Practical Algorithm Examples</h2>
+          <p class="section-lead">
+            Analyze four classic second-year DSA algorithms line by line. Inspect how each case maps to tight bounds (<code>&Theta;</code>) and universal bounds (<code>O</code>, <code>&Omega;</code>), plus run a live operation counter.
+          </p>
+        </div>
+
+        <div class="algo-tabs" role="tablist" aria-label="Algorithm Examples">
+          <button type="button" class="algo-tab active" role="tab" aria-selected="true" data-algo="linear-search">1. Linear Search</button>
+          <button type="button" class="algo-tab" role="tab" aria-selected="false" data-algo="binary-search">2. Binary Search</button>
+          <button type="button" class="algo-tab" role="tab" aria-selected="false" data-algo="bubble-sort">3. Bubble Sort</button>
+          <button type="button" class="algo-tab" role="tab" aria-selected="false" data-algo="merge-sort">4. Merge Sort</button>
+        </div>
+
+        <div class="glass-card algo-panel reveal" id="algoPanel">
+          <div class="algo-grid">
+            <div class="algo-code-col">
+              <div class="code-window">
+                <div class="code-topbar">
+                  <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="code-filename" id="algoFilename">linear_search.js</span>
+                  <button type="button" class="copy-btn" id="copyCodeBtn">Copy Code</button>
+                </div>
+                <pre class="code-pre"><code id="algoCodeBlock"></code></pre>
+              </div>
+
+              <!-- Live Dry-Run Trace Box -->
+              <div class="trace-box">
+                <div class="trace-head">
+                  <h4>Interactive Complexity Dry-Run</h4>
+                  <span class="trace-n-badge">Input size n = <strong id="traceNDisplay">16</strong></span>
+                </div>
+                <div class="trace-controls">
+                  <input type="range" id="traceNSlider" min="4" max="256" step="4" value="16" aria-label="Dry run input size n" />
+                  <button type="button" class="btn btn-sm btn-primary" id="runTraceBtn">Simulate Operations</button>
+                </div>
+                <div class="trace-results" id="traceResults">
+                  <!-- Filled by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="algo-analysis-col">
+              <h3 id="algoTitle">Linear Search</h3>
+              <p id="algoSummary" class="algo-summary"></p>
+
+              <div class="bound-badges-grid" id="algoBoundsGrid">
+                <!-- Filled by JS -->
+              </div>
+
+              <div class="step-analysis-box">
+                <h4>Step-by-Step Complexity Breakdown</h4>
+                <ol class="step-list" id="algoStepsList">
+                  <!-- Filled by JS -->
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. REAL-WORLD APPLICATIONS -->
+    <section id="applications" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">07 &bull; Engineering Impact</span>
+          <h2 class="section-title">Real-World System Applications</h2>
+          <p class="section-lead">
+            Why do Big O, Big &Omega;, and Big &Theta; matter outside the classroom? Here is how asymptotic bounds govern real production systems serving billions of requests.
+          </p>
+        </div>
+
+        <div class="apps-grid">
+          <!-- 1. Search Engines -->
+          <article class="glass-card app-card reveal">
+            <div class="app-diagram" aria-hidden="true">
+              <svg viewBox="0 0 280 92" class="tech-svg">
+                <rect x="8" y="18" width="66" height="54" rx="8" class="svg-node" />
+                <text x="41" y="42" text-anchor="middle" class="svg-label">Query</text>
+                <text x="41" y="58" text-anchor="middle" class="svg-sub">k terms</text>
+                <path d="M74 45 L104 45" class="svg-arrow" />
+                <rect x="104" y="12" width="76" height="66" rx="8" class="svg-node-accent" />
+                <text x="142" y="38" text-anchor="middle" class="svg-label">Inverted</text>
+                <text x="142" y="53" text-anchor="middle" class="svg-label">Index</text>
+                <text x="142" y="68" text-anchor="middle" class="svg-sub">O(1) / O(log n)</text>
+                <path d="M180 45 L208 45" class="svg-arrow" />
+                <rect x="208" y="18" width="64" height="54" rx="8" class="svg-node" />
+                <text x="240" y="42" text-anchor="middle" class="svg-label">Top-K</text>
+                <text x="240" y="58" text-anchor="middle" class="svg-sub">O(m log k)</text>
+              </svg>
+            </div>
+            <h3>1. Search Engines</h3>
+            <p>
+              Scanning 50 billion web pages linearly would require <code>&Theta;(n)</code> time per query&mdash;completely unusable. Instead, search engines build <strong>inverted indexes</strong> (hash/trie lookups in <code>O(1)</code> to <code>O(L)</code> for word length <code>L</code>) and intersect posting lists, using min-heaps to extract the top <code>k</code> ranked results in <code>O(m log k)</code>.
+            </p>
+            <div class="app-tags">
+              <span>Inverted Index: O(1)</span>
+              <span>Trie Autocomplete: O(L)</span>
+            </div>
+          </article>
+
+          <!-- 2. E-Commerce Websites -->
+          <article class="glass-card app-card reveal">
+            <div class="app-diagram" aria-hidden="true">
+              <svg viewBox="0 0 280 92" class="tech-svg">
+                <rect x="8" y="18" width="72" height="54" rx="8" class="svg-node" />
+                <text x="44" y="42" text-anchor="middle" class="svg-label">Cart Hash</text>
+                <text x="44" y="58" text-anchor="middle" class="svg-sub">&Theta;(1) avg</text>
+                <path d="M80 45 L106 45" class="svg-arrow" />
+                <rect x="106" y="12" width="74" height="66" rx="8" class="svg-node-accent" />
+                <text x="143" y="38" text-anchor="middle" class="svg-label">Price Sort</text>
+                <text x="143" y="54" text-anchor="middle" class="svg-label">Timsort</text>
+                <text x="143" y="69" text-anchor="middle" class="svg-sub">O(n log n)</text>
+                <path d="M180 45 L206 45" class="svg-arrow" />
+                <rect x="206" y="18" width="66" height="54" rx="8" class="svg-node" />
+                <text x="239" y="42" text-anchor="middle" class="svg-label">Catalog</text>
+                <text x="239" y="58" text-anchor="middle" class="svg-sub">SLA Bound</text>
+              </svg>
+            </div>
+            <h3>2. E-Commerce Websites</h3>
+            <p>
+              When millions of shoppers filter and sort catalogs by price or rating, sorting must respect the <code>&Omega;(n log n)</code> comparison lower bound while avoiding <code>O(n&sup2;)</code> worst-case spikes. Hybrid algorithms like Timsort guarantee <code>O(n log n)</code> worst-case and <code>&Theta;(n)</code> on nearly sorted feeds, while shopping cart lookups run in <code>O(1)</code> average via hash maps.
+            </p>
+            <div class="app-tags">
+              <span>Sorting: &Theta;(n log n)</span>
+              <span>Session/Cart: O(1) avg</span>
+            </div>
+          </article>
+
+          <!-- 3. Banking Systems -->
+          <article class="glass-card app-card reveal">
+            <div class="app-diagram" aria-hidden="true">
+              <svg viewBox="0 0 280 92" class="tech-svg">
+                <rect x="8" y="18" width="76" height="54" rx="8" class="svg-node" />
+                <text x="46" y="42" text-anchor="middle" class="svg-label">Ledger Tx</text>
+                <text x="46" y="58" text-anchor="middle" class="svg-sub">Merkle Tree</text>
+                <path d="M84 45 L108 45" class="svg-arrow" />
+                <rect x="108" y="12" width="72" height="66" rx="8" class="svg-node-accent" />
+                <text x="144" y="40" text-anchor="middle" class="svg-label">Verify</text>
+                <text x="144" y="56" text-anchor="middle" class="svg-label">Proof</text>
+                <text x="144" y="70" text-anchor="middle" class="svg-sub">&Theta;(log n)</text>
+                <path d="M180 45 L204 45" class="svg-arrow" />
+                <rect x="204" y="18" width="68" height="54" rx="8" class="svg-node" />
+                <text x="238" y="42" text-anchor="middle" class="svg-label">Crypto</text>
+                <text x="238" y="58" text-anchor="middle" class="svg-sub">&Omega;(2&#8319;/&#178;) attack</text>
+              </svg>
+            </div>
+            <h3>3. Banking &amp; FinTech Systems</h3>
+            <p>
+              Core banking ledgers need deterministic latency bounds: account lookups and audit proofs via balanced trees or Merkle trees execute in <code>&Theta;(log n)</code>. Meanwhile, security engineers rely on <strong>lower bounds (&Omega;)</strong> so brute-forcing cryptographic keys demands exponential <code>&Omega;(2&#7504;)</code> work, keeping transactions safe.
+            </p>
+            <div class="app-tags">
+              <span>Audit Proof: &Theta;(log n)</span>
+              <span>Key Attack: &Omega;(2&#7504;)</span>
+            </div>
+          </article>
+
+          <!-- 4. Navigation Applications -->
+          <article class="glass-card app-card reveal">
+            <div class="app-diagram" aria-hidden="true">
+              <svg viewBox="0 0 280 92" class="tech-svg">
+                <circle cx="34" cy="45" r="18" class="svg-node" />
+                <text x="34" y="49" text-anchor="middle" class="svg-label">Src</text>
+                <path d="M52 45 Q90 15 128 32" class="svg-arrow" />
+                <path d="M52 45 Q90 75 128 58" class="svg-arrow-dim" />
+                <rect x="118" y="14" width="84" height="62" rx="8" class="svg-node-accent" />
+                <text x="160" y="38" text-anchor="middle" class="svg-label">Dijkstra / A*</text>
+                <text x="160" y="54" text-anchor="middle" class="svg-label">Min-Heap</text>
+                <text x="160" y="68" text-anchor="middle" class="svg-sub">O((V+E)log V)</text>
+                <path d="M202 45 L226 45" class="svg-arrow" />
+                <circle cx="246" cy="45" r="18" class="svg-node" />
+                <text x="246" y="49" text-anchor="middle" class="svg-label">Dst</text>
+              </svg>
+            </div>
+            <h3>4. Navigation Applications</h3>
+            <p>
+              GPS apps model road networks as weighted graphs with tens of millions of vertices (<code>V</code>) and edges (<code>E</code>). Using a binary heap with Dijkstra&rsquo;s algorithm achieves <code>O((V + E) log V)</code> instead of naive <code>O(V&sup2;)</code>, while A* heuristics and contraction hierarchies prune search space to compute cross-country routes in milliseconds.
+            </p>
+            <div class="app-tags">
+              <span>Dijkstra Heap: O((V+E)log V)</span>
+              <span>Quadtree POI: O(log n)</span>
+            </div>
+          </article>
+
+          <!-- 5. Database Management -->
+          <article class="glass-card app-card reveal app-card-wide">
+            <div class="app-diagram" aria-hidden="true">
+              <svg viewBox="0 0 360 92" class="tech-svg">
+                <rect x="10" y="14" width="94" height="64" rx="8" class="svg-node" />
+                <text x="57" y="38" text-anchor="middle" class="svg-label">Full Table Scan</text>
+                <text x="57" y="55" text-anchor="middle" class="svg-sub">&Theta;(n) Disk I/O</text>
+                <text x="57" y="70" text-anchor="middle" class="svg-sub">10M rows = slow</text>
+                <path d="M104 46 L132 46" class="svg-arrow" />
+                <rect x="132" y="14" width="96" height="64" rx="8" class="svg-node-accent" />
+                <text x="180" y="38" text-anchor="middle" class="svg-label">B+ Tree Index</text>
+                <text x="180" y="55" text-anchor="middle" class="svg-sub">&Theta;(log&#7522; n)</text>
+                <text x="180" y="70" text-anchor="middle" class="svg-sub">~3-4 page reads</text>
+                <path d="M228 46 L256 46" class="svg-arrow" />
+                <rect x="256" y="14" width="94" height="64" rx="8" class="svg-node" />
+                <text x="303" y="38" text-anchor="middle" class="svg-label">Hash Join</text>
+                <text x="303" y="55" text-anchor="middle" class="svg-sub">O(n + m) avg</text>
+                <text x="303" y="70" text-anchor="middle" class="svg-sub">vs O(n&middot;m) nested</text>
+              </svg>
+            </div>
+            <div class="app-wide-text">
+              <h3>5. Database Management Systems (DBMS)</h3>
+              <p>
+                Query optimizers choose execution plans directly using asymptotic cost models. Without an index, a <code>WHERE</code> lookup triggers a sequential scan taking <code>&Theta;(n)</code> disk reads. Creating a <strong>B+ Tree index</strong> reduces point &amp; range queries to <code>&Theta;(log<sub>B</sub> n)</code> (just 3&ndash;4 disk pages for 100 million rows). Similarly, replacing a Nested-Loop Join <code>&Theta;(n &middot; m)</code> with a Hash Join drops average runtime to <code>O(n + m)</code>.
+              </p>
+              <div class="app-tags">
+                <span>B+ Tree Lookup: &Theta;(log n)</span>
+                <span>Hash Index: O(1) avg</span>
+                <span>Nested Loop Join: &Theta;(n&sup2;)</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. INTERACTIVE SIMULATOR -->
+    <section id="simulator" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">08 &bull; Live Lab</span>
+          <h2 class="section-title">Interactive Complexity Growth Simulator</h2>
+          <p class="section-lead">
+            Adjust the input size <code>n</code> and watch how operation counts and estimated CPU execution time (at 10&#8313; operations/sec) explode across different complexity functions.
+          </p>
+        </div>
+
+        <div class="glass-card simulator-card reveal">
+          <div class="sim-controls-row">
+            <div class="sim-input-block">
+              <label for="simNSlider">Input Size <code>n</code>:</label>
+              <div class="sim-slider-wrap">
+                <input type="range" id="simNSlider" min="1" max="100" value="20" />
+                <input type="number" id="simNInput" min="1" max="100" value="20" aria-label="Numeric input size n" />
+              </div>
+              <div class="quick-presets">
+                <span>Presets:</span>
+                <button type="button" class="preset-btn" data-n="5">n = 5</button>
+                <button type="button" class="preset-btn" data-n="16">n = 16</button>
+                <button type="button" class="preset-btn" data-n="30">n = 30</button>
+                <button type="button" class="preset-btn" data-n="64">n = 64</button>
+                <button type="button" class="preset-btn" data-n="100">n = 100</button>
+              </div>
+            </div>
+
+            <div class="sim-options-block">
+              <div class="segmented-control" role="group" aria-label="Simulator Chart Scale">
+                <button type="button" class="seg-btn active" id="simScaleLog">Log Scale</button>
+                <button type="button" class="seg-btn" id="simScaleLinear">Linear Scale</button>
+              </div>
+              <label class="toggle-check">
+                <input type="checkbox" id="simIncludeExp" checked />
+                <span>Include <code>2&#8319;</code> in chart</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sim-layout">
+            <div class="sim-chart-panel">
+              <div class="canvas-box canvas-sim">
+                <canvas id="simulatorChart" aria-label="Interactive simulator complexity chart"></canvas>
+              </div>
+            </div>
+
+            <div class="sim-table-panel">
+              <h4>Calculated Operations at <code>n = <span id="simCurrentNLabel">20</span></code></h4>
+              <div class="sim-table-wrap">
+                <table class="sim-table" aria-label="Calculated complexity values">
+                  <thead>
+                    <tr>
+                      <th>Function</th>
+                      <th>Exact / Formatted Ops</th>
+                      <th>Est. Time (@ 10&#8313; ops/s)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="simTableBody">
+                    <!-- Populated dynamically by script.js -->
+                  </tbody>
+                </table>
+              </div>
+              <p class="sim-insight" id="simInsight"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. COMPARISON TABLE -->
+    <section id="comparison" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">09 &bull; Side-by-Side Reference</span>
+          <h2 class="section-title">Big O vs Big &Omega; vs Big &Theta; Comparison</h2>
+          <p class="section-lead">
+            A complete engineering cheat sheet comparing definitions, mathematical inequalities, limit tests, bounds, purposes, and concrete examples.
+          </p>
+        </div>
+
+        <div class="glass-card table-card reveal">
+          <div class="table-responsive">
+            <table class="comparison-table" aria-label="Comparison of Big O, Big Omega, and Big Theta notations">
+              <thead>
+                <tr>
+                  <th>Criterion</th>
+                  <th class="col-o"><span class="th-symbol">O</span> Big O Notation</th>
+                  <th class="col-omega"><span class="th-symbol">&Omega;</span> Big Omega Notation</th>
+                  <th class="col-theta"><span class="th-symbol">&Theta;</span> Big Theta Notation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Intuitive Definition</strong></td>
+                  <td>Asymptotic <strong>upper bound</strong>: <code>f(n)</code> grows no faster than <code>g(n)</code> up to a constant factor.</td>
+                  <td>Asymptotic <strong>lower bound</strong>: <code>f(n)</code> grows at least as fast as <code>g(n)</code> up to a constant factor.</td>
+                  <td>Asymptotic <strong>tight bound</strong>: <code>f(n)</code> grows at the exact same order as <code>g(n)</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mathematical Representation</strong></td>
+                  <td><code>&exist; c &gt; 0, n&#8320; &ge; 0 : 0 &le; f(n) &le; c&middot;g(n) &forall; n &ge; n&#8320;</code></td>
+                  <td><code>&exist; c &gt; 0, n&#8320; &ge; 0 : 0 &le; c&middot;g(n) &le; f(n) &forall; n &ge; n&#8320;</code></td>
+                  <td><code>&exist; c&#8321;, c&#8322; &gt; 0, n&#8320; &ge; 0 : 0 &le; c&#8321;&middot;g(n) &le; f(n) &le; c&#8322;&middot;g(n) &forall; n &ge; n&#8320;</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Analogy in Algebra</strong></td>
+                  <td><code>f &le; g</code> (at most)</td>
+                  <td><code>f &ge; g</code> (at least)</td>
+                  <td><code>f = g</code> (equal growth order)</td>
+                </tr>
+                <tr>
+                  <td><strong>Limit Test</strong><br /><small><code>L = lim<sub>n&rarr;&infin;</sub> f(n)/g(n)</code></small></td>
+                  <td><code>0 &le; L &lt; &infin;</code> (finite constant or 0)</td>
+                  <td><code>0 &lt; L &le; &infin;</code> (positive constant or &infin;)</td>
+                  <td><code>0 &lt; L &lt; &infin;</code> (strictly positive finite constant)</td>
+                </tr>
+                <tr>
+                  <td><strong>Bound Type</strong></td>
+                  <td>Upper bound (ceiling). May be loose (<code>n = O(n&sup2;)</code> is true).</td>
+                  <td>Lower bound (floor). May be loose (<code>n&sup2; = &Omega;(n)</code> is true).</td>
+                  <td>Tight bound (both ceiling &amp; floor). Must match exact order.</td>
+                </tr>
+                <tr>
+                  <td><strong>Primary Purpose</strong></td>
+                  <td>Guarantee maximum resource usage, SLA latency caps, and worst-case ceilings.</td>
+                  <td>Prove minimum required work, problem optimality barriers, and cryptographic hardness.</td>
+                  <td>Give the most precise asymptotic characterization of an algorithm&rsquo;s exact scaling.</td>
+                </tr>
+                <tr>
+                  <td><strong>Algorithm Examples</strong></td>
+                  <td>Linear Search is <code>O(n)</code> across all inputs; Bubble Sort is <code>O(n&sup2;)</code>.</td>
+                  <td>Linear Search is <code>&Omega;(1)</code> across all inputs; comparison sorting is <code>&Omega;(n log n)</code> worst case.</td>
+                  <td>Merge Sort is <code>&Theta;(n log n)</code> for every input; Binary Search worst case is <code>&Theta;(log n)</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Case Analysis Note</strong></td>
+                  <td>Can bound <em>best</em>, <em>average</em>, or <em>worst</em> case (e.g., Quicksort best case is <code>O(n log n)</code>).</td>
+                  <td>Can bound <em>best</em>, <em>average</em>, or <em>worst</em> case (e.g., Bubble Sort worst case is <code>&Omega;(n&sup2;)</code>).</td>
+                  <td>Applies when a chosen case (or all inputs) has matching <code>O</code> and <code>&Omega;</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. QUIZ -->
+    <section id="quiz" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">10 &bull; Knowledge Check</span>
+          <h2 class="section-title">Asymptotic Analysis Quiz (12 MCQs)</h2>
+          <p class="section-lead">
+            Test your understanding of formal bounds, case vs. notation distinctions, algorithm complexities, and real-world trade-offs. Receive instant feedback and explanations on every question.
+          </p>
+        </div>
+
+        <div class="glass-card quiz-card reveal" id="quizContainer">
+          <div class="quiz-topbar">
+            <div class="quiz-progress-info">
+              <span id="quizProgressLabel">Question 1 of 12</span>
+              <span class="quiz-score-pill">Score: <strong id="quizScoreLive">0</strong> / <span id="quizTotalLive">12</span></span>
+            </div>
+            <div class="quiz-progress-track" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quizProgressFill"></div>
+            </div>
+          </div>
+
+          <div id="quizQuestionArea" class="quiz-question-area">
+            <h3 id="quizQuestionText" class="quiz-q-text"></h3>
+            <div id="quizOptionsList" class="quiz-options-list" role="radiogroup" aria-labelledby="quizQuestionText">
+              <!-- Options populated by script.js -->
+            </div>
+
+            <div id="quizFeedbackBox" class="quiz-feedback hidden" aria-live="polite">
+              <div id="quizFeedbackTitle" class="feedback-title"></div>
+              <p id="quizFeedbackExplain"></p>
+            </div>
+
+            <div class="quiz-nav-row">
+              <button type="button" class="btn btn-secondary" id="quizRestartInlineBtn">Restart Quiz</button>
+              <button type="button" class="btn btn-primary" id="quizNextBtn" disabled>Next Question &rarr;</button>
+            </div>
+          </div>
+
+          <div id="quizSummaryArea" class="quiz-summary hidden">
+            <div class="summary-badge" id="quizSummaryBadge">Score</div>
+            <h3 id="quizSummaryHeading">Quiz Complete!</h3>
+            <p id="quizSummaryMessage"></p>
+            <div class="summary-stats">
+              <div class="stat-box">
+                <strong id="summaryCorrectCount">0</strong>
+                <span>Correct</span>
+              </div>
+              <div class="stat-box">
+                <strong id="summaryWrongCount">0</strong>
+                <span>Incorrect</span>
+              </div>
+              <div class="stat-box">
+                <strong id="summaryPercent">0%</strong>
+                <span>Accuracy</span>
+              </div>
+            </div>
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary" id="quizRestartFinalBtn">Restart Quiz</button>
+              <a href="#comparison" class="btn btn-secondary">Review Comparison Table</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. CONCLUSION -->
+    <section id="conclusion" class="section">
+      <div class="container">
+        <div class="glass-card conclusion-card reveal">
+          <div class="section-header centered">
+            <span class="section-kicker">11 &bull; Summary</span>
+            <h2 class="section-title">Conclusion &amp; Key Takeaways</h2>
+            <p class="section-lead">
+              Understanding <code>O</code>, <code>&Omega;</code>, and <code>&Theta;</code> transforms how you design, evaluate, and scale software.
+            </p>
+          </div>
+
+          <div class="conclusion-grid">
+            <div class="takeaway-box border-o">
+              <h4>Big O &mdash; O(g(n))</h4>
+              <p>Defines a <strong>ceiling</strong>. Essential for engineering guarantees, worst-case runtime budgets, and ensuring systems never exceed latency limits at scale.</p>
+            </div>
+            <div class="takeaway-box border-omega">
+              <h4>Big Omega &mdash; &Omega;(g(n))</h4>
+              <p>Defines a <strong>floor</strong>. Proves fundamental problem barriers (like <code>&Omega;(n log n)</code> for comparison sorting) and prevents wasted effort chasing impossible speedups.</p>
+            </div>
+            <div class="takeaway-box border-theta">
+              <h4>Big Theta &mdash; &Theta;(g(n))</h4>
+              <p>Defines an <strong>exact order</strong>. Whenever upper and lower bounds coincide, <code>&Theta;</code> gives the sharpest possible picture of how an algorithm truly scales.</p>
+            </div>
+          </div>
+
+          <div class="final-checklist">
+            <h4>Three Golden Rules to Remember</h4>
+            <ul>
+              <li>Always separate <strong>input cases</strong> (Best, Average, Worst) from <strong>asymptotic bounds</strong> (<code>O</code>, <code>&Omega;</code>, <code>&Theta;</code>).</li>
+              <li>Drop lower-order terms and multiplicative constants, because for large <code>n</code>, growth class dominates hardware speed.</li>
+              <li>Prefer <code>O(1)</code>, <code>O(log n)</code>, <code>O(n)</code>, and <code>O(n log n)</code> solutions in production systems; treat <code>O(n&sup2;)</code> carefully and avoid <code>O(2&#8319;)</code> for large inputs.</li>
+            </ul>
+          </div>
+
+          <div class="conclusion-cta">
+            <a href="#simulator" class="btn btn-primary">Experiment in Simulator</a>
+            <a href="#quiz" class="btn btn-secondary">Retake Quiz</a>
+            <a href="#home" class="btn btn-ghost">Back to Top &uarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand-badge">Θ</span>
+        <span><strong>AsymptoticLab</strong> &mdash; Data Structures &amp; Algorithms Educational Platform</span>
+      </div>
+      <p class="footer-meta">Built with HTML5, CSS3, JavaScript &amp; Chart.js for Second-Year Engineering Students.</p>
+    </div>
+  </footer>
+</body>
+</html>
